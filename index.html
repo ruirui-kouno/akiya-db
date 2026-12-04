@@ -56,6 +56,7 @@ h2{font-size:15px;margin:0}
 .toolkit-link a{color:var(--acc);text-decoration:none}
 .toolkit-link a:hover{text-decoration:underline}
 footer{max-width:1080px;margin:0 auto;padding:0 16px 30px;color:var(--mut);font-size:12.5px;line-height:1.6}
+footer a{color:var(--acc)}
 </style>
 </head>
 <body>
@@ -64,7 +65,7 @@ footer{max-width:1080px;margin:0 auto;padding:0 16px 30px;color:var(--mut);font-
 <p>Vacant houses &amp; land from municipal akiya banks in <b>Kochi</b>, <b>Ehime</b>, <b>Tokushima</b> and <b>Kagawa</b>, Shikoku, Japan — translated and summarised in English.</p>
 <p id="hdr-meta"></p>
 </div></header>
-<div class="toolkit-banner"><div class="wrap"><span>Buying an akiya? Get the complete toolkit — checklists, cost calculator &amp; bilingual email templates. <a href="https://kouno5.gumroad.com/l/jkaaca" target="_blank" rel="noopener">$49 one-time →</a></span><span class="free">New to akiya? <a href="https://kouno5.gumroad.com/l/japan-akiya-starter-sheet" target="_blank" rel="noopener">Start with the free starter sheet →</a></span><span class="free">Cheapest first: <a href="rankings.html">Top 10 houses under $10,000 →</a></span><span class="free">By prefecture: <a href="prefecture-kochi.html">Kochi top 5</a> · <a href="prefecture-ehime.html">Ehime top 5</a> · <a href="prefecture-tokushima.html">Tokushima top 5</a> · <a href="prefecture-kagawa.html">Kagawa top 5</a></span></div></div>
+<div class="toolkit-banner"><div class="wrap"><span>Buying an akiya? Get the complete toolkit — checklists, cost calculator &amp; bilingual email templates. <a href="https://kouno5.gumroad.com/l/jkaaca" target="_blank" rel="noopener">$49 one-time →</a></span><span class="free">Stuck on the Japanese paperwork? <a href="services.html">Hands-on help: status reports &amp; purchase support →</a></span><span class="free">New to akiya? <a href="https://kouno5.gumroad.com/l/japan-akiya-starter-sheet" target="_blank" rel="noopener">Start with the free starter sheet →</a></span><span class="free">Cheapest first: <a href="rankings.html">Top 10 houses under $10,000 →</a></span><span class="free">By prefecture: <a href="prefecture-kochi.html">Kochi top 5</a> · <a href="prefecture-ehime.html">Ehime top 5</a> · <a href="prefecture-tokushima.html">Tokushima top 5</a> · <a href="prefecture-kagawa.html">Kagawa top 5</a></span></div></div>
 <div class="controls"><div class="wrap">
 <input id="q" type="search" placeholder="Search town, district, keyword…">
 <select id="f-pref"><option value="">All prefectures</option></select>
@@ -78,6 +79,7 @@ footer{max-width:1080px;margin:0 auto;padding:0 16px 30px;color:var(--mut);font-
 <div class="grid" id="grid"></div>
 </main>
 <footer>
+<p><b>Need a hand with the Japanese?</b> The listings are free to browse — the hard part is the municipal paperwork. We offer two fixed-price services for overseas buyers: a <a href="services.html">status-check report on 5 properties ($99)</a> and <a href="services.html">purchase support with email liaison ($290)</a>. Email only, in English. <a href="services.html">See how it works →</a></p>
 <p><b>How to buy:</b> Akiya-bank properties are handled by the municipality, not by this site. Most cities require you to register with their akiya bank (often with an interview) before viewing or negotiating. Foreign nationals can buy real estate in Japan without a special visa, but you will need a Japanese address for registration after purchase, a tax agent if you live abroad, and cash — rural akiya rarely qualify for mortgages. Renovation, registration taxes and agent fees are extra; budget them separately.</p>
 <p>Data: LIFULL HOME'S Akiya Bank public listings, collected <span id="ft-date"></span>. Prices change and listings close without notice — always confirm on the source page. USD figures are approximate at ¥155 = $1. This site is an independent English index, not affiliated with LIFULL or any municipality.</p>
 <p>Header photo: the Iya Valley, Miyoshi, Tokushima — photo by <a href="https://www.flickr.com/photos/kimon/6551493685/" target="_blank" rel="noopener">KimonBerlin</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="noopener">CC BY-SA 2.0</a>, via Wikimedia Commons.</p>
@@ -122,6 +124,7 @@ function render(){
    +'<div class="src"><span class="badge">'+d.id+'</span>'+(d.detail_verified?'<span class="badge">Details verified</span>':'')
    +'Source: <a href="'+d.source_url+'" target="_blank" rel="noopener">LIFULL HOME\'S Akiya Bank</a></div>'
    +'<div class="toolkit-link"><a href="https://kouno5.gumroad.com/l/jkaaca" target="_blank" rel="noopener">Use the Akiya Buyer OS toolkit to calculate the true total cost →</a></div>'
+   +'<div class="toolkit-link"><a href="services.html">Stuck on the Japanese paperwork? Get hands-on help →</a></div>'
    +'</div></article>'}).join('');
 }
 ['q','f-pref','f-muni','f-type','f-price','f-sort'].forEach(id=>$(id).addEventListener('input',()=>{if(id==='f-pref')fillMuni();render()}));

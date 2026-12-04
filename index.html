@@ -29,11 +29,15 @@ header p{margin:4px 0;color:#e2efe8;font-size:14.5px;max-width:640px;line-height
 main{padding:18px 16px 40px}
 .count{color:var(--mut);font-size:13px;margin:0 0 12px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
-.card{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
-.card img{width:100%;height:190px;object-fit:cover;background:#e8ecea}
-.card .nophoto{height:190px;display:flex;align-items:center;justify-content:center;color:var(--mut);background:#e8ecea;font-size:13px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;content-visibility:auto;contain-intrinsic-size:auto 520px;transition:transform .15s ease,box-shadow .15s ease}
+.card:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(16,42,30,.13)}
+.card img{width:100%;height:220px;object-fit:cover;background:#e8ecea}
+.card .nophoto{height:220px;display:flex;align-items:center;justify-content:center;color:var(--mut);background:#e8ecea;font-size:13px}
+.phwrap{position:relative}
+.pbadge{position:absolute;left:10px;bottom:10px;background:rgba(9,38,24,.9);color:#fff;font-weight:700;font-size:17px;padding:5px 12px;border-radius:999px;font-variant-numeric:tabular-nums;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.pbadge small{font-size:12px;font-weight:400;opacity:.85}
 .body{padding:12px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
-.price{font-size:20px;font-weight:700;color:var(--acc);font-variant-numeric:tabular-nums}
+.price{font-size:22px;font-weight:700;color:var(--acc);font-variant-numeric:tabular-nums}
 .price small{font-size:12px;color:var(--mut);font-weight:400}
 h2{font-size:15px;margin:0}
 .meta{font-size:12.5px;color:var(--mut)}
@@ -94,6 +98,9 @@ function yen(n){return '¥' + n.toLocaleString('en-US')}
 function priceLine(d){
  if(d.type.startsWith('sale')){ if(d.price_jpy) return yen(d.price_jpy)+' <small>≈ $'+d.price_usd_approx.toLocaleString('en-US')+'</small>'; return 'Price negotiable'; }
  if(d.rent_jpy_month) return yen(d.rent_jpy_month)+' <small>/ month ≈ $'+d.rent_usd_approx+'</small>'; return 'Rent negotiable'; }
+function priceBadge(d){
+ if(d.type.startsWith('sale')){ if(d.price_jpy) return yen(d.price_jpy)+' <small>≈ $'+d.price_usd_approx.toLocaleString('en-US')+'</small>'; return ''; }
+ if(d.rent_jpy_month) return yen(d.rent_jpy_month)+' <small>/mo ≈ $'+d.rent_usd_approx+'</small>'; return ''; }
 function render(){
  const q=$('q').value.toLowerCase(), p=$('f-pref').value, m=$('f-muni').value, t=$('f-type').value, cap=$('f-price').value, s=$('f-sort').value;
  let rows = DATA.filter(d=>(!p||d.prefecture===p)&&(!m||d.municipality_en===m)&&(!t||d.type===t)
@@ -106,7 +113,8 @@ function render(){
  $('grid').innerHTML = rows.map(d=>{
    const meta=[d.type_en, d.layout?('Layout '+d.layout):null, d.building_area_m2?('Building '+d.building_area_m2+' m²'):null,
      d.land_area_m2?('Land '+d.land_area_m2+' m²'):null, d.year_built?('Built '+d.year_built):null].filter(Boolean).join(' · ');
-   return '<article class="card">'+(d.photo_url?('<img loading="lazy" src="'+d.photo_url+'" alt="">'):'<div class="nophoto">No photo on source listing</div>')
+   const badge=priceBadge(d);
+   return '<article class="card"><div class="phwrap">'+(d.photo_url?('<img loading="lazy" decoding="async" src="'+d.photo_url+'" alt="'+d.title_en+'">'):'<div class="nophoto">No photo on source listing</div>')+(badge?('<span class="pbadge">'+badge+'</span>'):'')+'</div>'
    +'<div class="body"><div class="price">'+priceLine(d)+'</div><h2>'+d.title_en+'</h2>'
    +'<div class="meta">'+d.prefecture+' Prefecture · '+d.municipality_ja+' '+d.district_ja+'</div>'
    +'<div class="meta">'+meta+'</div><p class="sum">'+d.summary_en+'</p>'

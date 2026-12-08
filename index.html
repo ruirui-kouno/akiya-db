@@ -11,6 +11,7 @@
 <meta property="og:url" content="https://ruirui-kouno.github.io/akiya-db/">
 <meta name="twitter:card" content="summary">
 <link rel="canonical" href="https://ruirui-kouno.github.io/akiya-db/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Shikoku Akiya Database","url":"https://ruirui-kouno.github.io/akiya-db/","inLanguage":"en","author":{"@type":"Person","name":"Rui"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
@@ -65,7 +66,7 @@ footer a{color:var(--acc)}
 <p>Vacant houses &amp; land from municipal akiya banks in <b>Kochi</b>, <b>Ehime</b>, <b>Tokushima</b> and <b>Kagawa</b>, Shikoku, Japan — translated and summarised in English.</p>
 <p id="hdr-meta"></p>
 </div></header>
-<div class="toolkit-banner"><div class="wrap"><span>Buying an akiya? Get the complete toolkit — checklists, cost calculator &amp; bilingual email templates. <a href="https://kouno5.gumroad.com/l/jkaaca" target="_blank" rel="noopener">$49 one-time →</a></span><span class="free">Stuck on the Japanese paperwork? <a href="services.html">Hands-on help: status reports &amp; purchase support →</a></span><span class="free">New to akiya? <a href="https://kouno5.gumroad.com/l/japan-akiya-starter-sheet" target="_blank" rel="noopener">Start with the free starter sheet →</a></span><span class="free">Cheapest first: <a href="rankings.html">Top 10 houses under $10,000 →</a></span><span class="free">By prefecture: <a href="prefecture-kochi.html">Kochi top 5</a> · <a href="prefecture-ehime.html">Ehime top 5</a> · <a href="prefecture-tokushima.html">Tokushima top 5</a> · <a href="prefecture-kagawa.html">Kagawa top 5</a></span></div></div>
+<div class="toolkit-banner"><div class="wrap"><span>Buying an akiya? Get the complete toolkit — checklists, cost calculator &amp; bilingual email templates. <a href="https://kouno5.gumroad.com/l/jkaaca" target="_blank" rel="nofollow sponsored noopener">$49 one-time →</a></span><span class="free">Stuck on the Japanese paperwork? <a href="services.html">Hands-on help: status reports &amp; purchase support →</a></span><span class="free">New to akiya? <a href="https://kouno5.gumroad.com/l/japan-akiya-starter-sheet" target="_blank" rel="nofollow sponsored noopener">Start with the free starter sheet →</a></span><span class="free">Cheapest first: <a href="rankings.html">Top 10 houses under $10,000 →</a></span><span class="free">By prefecture: <a href="prefecture-kochi.html">Kochi top 5</a> · <a href="prefecture-ehime.html">Ehime top 5</a> · <a href="prefecture-tokushima.html">Tokushima top 5</a> · <a href="prefecture-kagawa.html">Kagawa top 5</a></span></div></div>
 <div class="controls"><div class="wrap">
 <input id="q" type="search" placeholder="Search town, district, keyword…">
 <select id="f-pref"><option value="">All prefectures</option></select>
@@ -75,6 +76,7 @@ footer a{color:var(--acc)}
 <select id="f-sort"><option value="new">Source order</option><option value="asc">Price: low to high</option><option value="desc">Price: high to low</option><option value="land">Land area: large first</option></select>
 </div></div>
 <main>
+<section><h2>Browse akiya by prefecture</h2><p>383 vacant-house and land listings from municipal akiya banks in Shikoku, Japan (data collected 2026-11-20). Use the search and filters below, or start with the cheapest houses in each prefecture:</p><ul><li><a href="prefecture-kochi.html">Cheap houses in Kochi Prefecture</a> — 113 listings in the database. Cheapest house for sale: ¥200,000 in Muroto.</li><li><a href="prefecture-ehime.html">Cheap houses in Ehime Prefecture</a> — 139 listings in the database. Cheapest house for sale: ¥100,000 in Seiyo.</li><li><a href="prefecture-tokushima.html">Cheap houses in Tokushima Prefecture</a> — 113 listings in the database. Cheapest house for sale: ¥50,000 in Miyoshi.</li><li><a href="prefecture-kagawa.html">Cheap houses in Kagawa Prefecture</a> — 18 listings in the database. Cheapest house for sale: ¥4,100,000 in Sanuki.</li></ul><p><a href="rankings.html">Top 10 houses under $10,000 in Shikoku</a></p></section>
 <p class="count" id="count"></p>
 <div class="grid" id="grid"></div>
 </main>
@@ -123,7 +125,7 @@ function render(){
    +'<p class="notes"><b>Good to know:</b> '+d.notes_en+'</p>'
    +'<div class="src"><span class="badge">'+d.id+'</span>'+(d.detail_verified?'<span class="badge">Details verified</span>':'')
    +'Source: <a href="'+d.source_url+'" target="_blank" rel="noopener">LIFULL HOME\'S Akiya Bank</a></div>'
-   +'<div class="toolkit-link"><a href="https://kouno5.gumroad.com/l/jkaaca" target="_blank" rel="noopener">Use the Akiya Buyer OS toolkit to calculate the true total cost →</a></div>'
+   +'<div class="toolkit-link"><a href="https://kouno5.gumroad.com/l/jkaaca" target="_blank" rel="nofollow sponsored noopener">Use the Akiya Buyer OS toolkit to calculate the true total cost →</a></div>'
    +'<div class="toolkit-link"><a href="services.html">Stuck on the Japanese paperwork? Get hands-on help →</a></div>'
    +'</div></article>'}).join('');
 }
